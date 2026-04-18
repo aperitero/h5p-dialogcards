@@ -243,6 +243,14 @@
             }
           ]
         }
+      },
+      {
+        "name": "audioOnBack",
+        "type": "boolean",
+        "label": "Put audio on the back of the card",
+        "importance": "low",
+        "description": "If enabled, audio will be shown on the back instead of the front.",
+        "default": false
       }
     ]
   },

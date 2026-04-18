@@ -158,6 +158,10 @@ class Card {
       if (this.audio.audio && this.audio.audio.preload) {
         this.audio.audio.preload = 'none';
       }
+
+      if (this.params.behaviour.audioOnBack) {
+        this.$audioWrapper.find('.h5p-audio-inner').addClass('hide');
+      }
     }
     else {
       this.$audioWrapper.addClass('hide');
@@ -318,11 +322,12 @@ class Card {
       $ch.removeClass('h5p-dialogcards-collapse');
       this.changeText(turned ? this.getText() : this.getAnswer());
 
-      if (turned) {
-        $ch.find('.h5p-audio-inner').removeClass('hide');
+      const isAudioVisible = turned ? !this.params.behaviour.audioOnBack : this.params.behaviour.audioOnBack;
+      if (isAudioVisible) {
+        this.$audioWrapper.find('.h5p-audio-inner').removeClass('hide');
       }
       else {
-        this.removeAudio($ch);
+        this.removeAudio();
       }
 
       // Toggle state for knowledge confirmation buttons

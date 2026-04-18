@@ -88,6 +88,10 @@
         {
           "label": "Allow quick progression",
           "description": "If activated, learners can decide to indicate that they know a card without turning it"
+        },
+        {
+          "label": "Put audio on the back of the card",
+          "description": "If enabled, audio will be shown on the back instead of the front."
         }
       ]
     },

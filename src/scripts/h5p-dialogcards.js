@@ -4,7 +4,7 @@ import SummaryScreen from './h5p-dialogcards-summary-screen';
 const $ = H5P.jQuery;
 const { JoubelUI } = H5P;
 
-class Dialogcards extends H5P.EventDispatcher {
+class DialogcardsFonaki extends H5P.EventDispatcher {
   /**
    * Initialize module.
    *
@@ -13,11 +13,11 @@ class Dialogcards extends H5P.EventDispatcher {
    * @param {Object} params Parameters.
    * @param {Number} id Content id.
    * @param {Object} contentData Content data, e.g. for saveContentState
-   * @returns {DialogCards} self
+   * @returns {DialogcardsFonaki} self
    */
   constructor(params, id, contentData) {
     super();
-    this.idCounter = Dialogcards.idCounter++;
+    this.idCounter = DialogcardsFonaki.idCounter++;
     this.contentId = this.id = id;
     this.previousState = contentData.previousState || {};
 
@@ -77,6 +77,7 @@ class Dialogcards extends H5P.EventDispatcher {
         randomCards: false,
         maxProficiency: 5,
         quickProgression: false,
+        audioOnBack: false,
       },
     }, params);
 
@@ -112,6 +113,7 @@ class Dialogcards extends H5P.EventDispatcher {
           scaleTextNotCard: this.params.behaviour.scaleTextNotCard,
           maxProficiency: this.params.behaviour.maxProficiency,
           quickProgression: this.params.behaviour.quickProgression,
+          audioOnBack: this.params.behaviour.audioOnBack,
         },
         cardPiles: this.previousState.cardPiles,
       };
@@ -611,8 +613,14 @@ class Dialogcards extends H5P.EventDispatcher {
      * Show all audio buttons
      */
     this.showAllAudio = () => {
-      this.$cardwrapperSet.find('.h5p-audio-inner')
-        .removeClass('hide');
+      if (this.params.behaviour.audioOnBack) {
+        this.$cardwrapperSet.find('.h5p-audio-inner')
+          .addClass('hide');
+      }
+      else {
+        this.$cardwrapperSet.find('.h5p-audio-inner')
+          .removeClass('hide');
+      }
     };
 
     this.restartRepetition = () => {
@@ -777,10 +785,10 @@ class Dialogcards extends H5P.EventDispatcher {
         // Decrease font size
         if (containerHeight < contentHeight) {
           while (containerHeight < contentHeight) {
-            newFontSize -= Dialogcards.SCALEINTERVAL;
+            newFontSize -= DialogcardsFonaki.SCALEINTERVAL;
 
             // Cap at min font size
-            if (newFontSize < Dialogcards.MINSCALE) {
+            if (newFontSize < DialogcardsFonaki.MINSCALE) {
               break;
             }
 
@@ -792,10 +800,10 @@ class Dialogcards extends H5P.EventDispatcher {
         else { // Increase font size
           let increaseFontSize = true;
           while (increaseFontSize) {
-            newFontSize += Dialogcards.SCALEINTERVAL;
+            newFontSize += DialogcardsFonaki.SCALEINTERVAL;
 
             // Cap max font size
-            if (newFontSize > Dialogcards.MAXSCALE) {
+            if (newFontSize > DialogcardsFonaki.MAXSCALE) {
               increaseFontSize = false;
               break;
             }
@@ -806,7 +814,7 @@ class Dialogcards extends H5P.EventDispatcher {
             contentHeight = getContentHeight();
             if (containerHeight <= contentHeight) {
               increaseFontSize = false;
-              relativeFontSize = (newFontSize - Dialogcards.SCALEINTERVAL) / parentFontSize;
+              relativeFontSize = (newFontSize - DialogcardsFonaki.SCALEINTERVAL) / parentFontSize;
               this.$inner.css('font-size', `${relativeFontSize}em`);
             }
           }
@@ -852,7 +860,7 @@ class Dialogcards extends H5P.EventDispatcher {
      *
      * @return {string} title.
      */
-    this.getTitle = () => H5P.createTitle((this.contentData && this.contentData.metadata && this.contentData.metadata.title) ? this.contentData.metadata.title : 'Dialog Cards');
+    this.getTitle = () => H5P.createTitle((this.contentData && this.contentData.metadata && this.contentData.metadata.title) ? this.contentData.metadata.title : 'Dialog Cards Fonaki');
 
     /**
      * Save the current state to be restored later.
@@ -900,11 +908,11 @@ class Dialogcards extends H5P.EventDispatcher {
   }
 }
 
-Dialogcards.idCounter = 0;
+DialogcardsFonaki.idCounter = 0;
 
 // Constants
-Dialogcards.SCALEINTERVAL = 0.2;
-Dialogcards.MAXSCALE = 16;
-Dialogcards.MINSCALE = 4;
+DialogcardsFonaki.SCALEINTERVAL = 0.2;
+DialogcardsFonaki.MAXSCALE = 16;
+DialogcardsFonaki.MINSCALE = 4;
 
-export default Dialogcards;
+export default DialogcardsFonaki;
